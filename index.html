@@ -7,64 +7,37 @@
 <title>A Gift for U, Aya</title>
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-    overflow: hidden;
-    background: #080611;
-    font-family: Georgia, serif;
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow:hidden;background:#080611;font-family:Georgia,serif}
+canvas{display:block}
+#title{
+position:fixed;top:7%;width:100%;text-align:center;
+color:#f8dce9;font-size:clamp(22px,4vw,43px);
+letter-spacing:7px;text-shadow:0 0 18px #e75d9c,0 0 40px #a52e72;
+pointer-events:none;z-index:2
 }
-
-canvas { display: block; }
-
-#title {
-    position: fixed;
-    top: 7%;
-    width: 100%;
-    text-align: center;
-    color: #f8dce9;
-    font-size: clamp(22px, 4vw, 43px);
-    letter-spacing: 7px;
-    text-shadow: 0 0 18px #e75d9c, 0 0 40px #a52e72;
-    pointer-events: none;
-    z-index: 2;
+#subtitle{
+position:fixed;top:14%;width:100%;text-align:center;
+color:#c9a9c7;font-size:12px;letter-spacing:5px;
+pointer-events:none;z-index:2
 }
-
-#subtitle {
-    position: fixed;
-    top: 14%;
-    width: 100%;
-    text-align: center;
-    color: #c9a9c7;
-    font-size: 12px;
-    letter-spacing: 5px;
-    pointer-events: none;
-    z-index: 2;
-}
-
-#hint {
-    position: fixed;
-    bottom: 22px;
-    width: 100%;
-    text-align: center;
-    color: #9d829f;
-    font: 11px Arial;
-    letter-spacing: 2px;
-    pointer-events: none;
+#hint{
+position:fixed;bottom:22px;width:100%;text-align:center;
+color:#9d829f;font:11px Arial;letter-spacing:2px;
+pointer-events:none
 }
 </style>
 
 <script type="importmap">
 {
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
   }
 }
 </script>
 </head>
 
 <body>
-
 <div id="title">A GIFT MADE FOR U, AYA</div>
 <div id="subtitle">A LITTLE WORLD MADE OF FLOWERS</div>
 <div id="hint">A GIFT MADE WITH CARE · 2026</div>
@@ -72,728 +45,592 @@ canvas { display: block; }
 <script type="module">
 import * as THREE from "three";
 
-/* ---------------- SCENE ---------------- */
+/* SCENE */
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080611);
+scene.fog=new THREE.FogExp2(0x080611,0.035);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x080611);
-scene.fog = new THREE.FogExp2(0x080611, 0.035);
-
-const camera = new THREE.PerspectiveCamera(
-    42, window.innerWidth / window.innerHeight, 0.1, 100
+const camera=new THREE.PerspectiveCamera(
+42,window.innerWidth/window.innerHeight,0.1,100
 );
-camera.position.set(0, 4.3, 12.5);
-camera.lookAt(0, 0.2, 0);
+camera.position.set(0,4.3,12.5);
+camera.lookAt(0,0.2,0);
 
-const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    powerPreference: "high-performance"
+const renderer=new THREE.WebGLRenderer({
+antialias:true,powerPreference:"high-performance"
 });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;
 document.body.appendChild(renderer.domElement);
 
-/* ---------------- LIGHTING ---------------- */
+/* LIGHTS */
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
 
-scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-
-const keyLight = new THREE.PointLight(0xffa6d1, 100, 25);
-keyLight.position.set(3, 7, 5);
+const keyLight=new THREE.PointLight(0xffa6d1,100,25);
+keyLight.position.set(3,7,5);
 scene.add(keyLight);
 
-const pinkLight = new THREE.PointLight(0xc13b9d, 65, 20);
-pinkLight.position.set(-5, 2, -3);
+const pinkLight=new THREE.PointLight(0xc13b9d,65,20);
+pinkLight.position.set(-5,2,-3);
 scene.add(pinkLight);
 
-const blueLight = new THREE.PointLight(0x608cff, 35, 15);
-blueLight.position.set(4, 3, -5);
+const blueLight=new THREE.PointLight(0x608cff,35,15);
+blueLight.position.set(4,3,-5);
 scene.add(blueLight);
 
-/* ---------------- MATERIALS ---------------- */
+/* MATERIALS */
+const green=new THREE.MeshStandardMaterial({color:0x245c37,roughness:0.8});
+const darkGreen=new THREE.MeshStandardMaterial({color:0x123a29,roughness:0.85});
+const gold=new THREE.MeshStandardMaterial({color:0xffc85c,metalness:0.5,roughness:0.35});
 
-const green = new THREE.MeshStandardMaterial({
-    color: 0x245c37, roughness: 0.8
-});
-
-const darkGreen = new THREE.MeshStandardMaterial({
-    color: 0x123a29, roughness: 0.85
-});
-
-const gold = new THREE.MeshStandardMaterial({
-    color: 0xffc85c, metalness: 0.5, roughness: 0.35
-});
-
-/* ---------------- MAIN BOUQUET ---------------- */
-
-const bouquet = new THREE.Group();
+const bouquet=new THREE.Group();
 scene.add(bouquet);
 
-const flowers = new THREE.Group();
+const flowers=new THREE.Group();
 bouquet.add(flowers);
 
-/* ---------------- PETAL GEOMETRY ---------------- */
+/* PETAL GEOMETRY */
+function petalGeometry(length,width,angle,curl=0.3,segments=12){
+const positions=[],colors=[],indices=[];
+const inner=new THREE.Color(0x68132f);
+const outer=new THREE.Color(0xffa1b9);
 
-function petalGeometry(length, width, angle, curl = 0.3, segments = 12) {
-    const positions = [];
-    const colors = [];
-    const indices = [];
+for(let i=0;i<=segments;i++){
+const t=i/segments;
+for(let j=0;j<=6;j++){
+const s=j/3-1;
+const w=width*Math.pow(Math.sin(Math.PI*t),0.75);
+const radial=length*t;
+const sideways=w*s;
+const wave=Math.sin(t*Math.PI*3+s)*0.035;
+const height=Math.sin(t*Math.PI)*curl+t*t*curl*0.45+
+Math.abs(s)*Math.abs(s)*0.12+wave;
 
-    const inner = new THREE.Color(0x68132f);
-    const outer = new THREE.Color(0xffa1b9);
+const x=Math.cos(angle)*radial-Math.sin(angle)*sideways;
+const z=Math.sin(angle)*radial+Math.cos(angle)*sideways;
+positions.push(x,height,z);
 
-    for (let i = 0; i <= segments; i++) {
-        const t = i / segments;
-
-        for (let j = 0; j <= 6; j++) {
-            const s = j / 3 - 1;
-
-            const w = width * Math.pow(Math.sin(Math.PI * t), 0.75);
-            const radial = length * t;
-            const sideways = w * s;
-
-            const wave = Math.sin(t * Math.PI * 3 + s) * 0.035;
-            const height =
-                Math.sin(t * Math.PI) * curl +
-                t * t * curl * 0.45 +
-                Math.abs(s) * Math.abs(s) * 0.12 +
-                wave;
-
-            const x = Math.cos(angle) * radial -
-                      Math.sin(angle) * sideways;
-
-            const z = Math.sin(angle) * radial +
-                      Math.cos(angle) * sideways;
-
-            positions.push(x, height, z);
-
-            const color = inner.clone().lerp(outer, Math.pow(t, 0.8));
-            color.multiplyScalar(0.85 + 0.15 * (1 - Math.abs(s)));
-            colors.push(color.r, color.g, color.b);
-        }
-    }
-
-    for (let i = 0; i < segments; i++) {
-        for (let j = 0; j < 6; j++) {
-            const a = i * 7 + j;
-            const b = a + 7;
-
-            indices.push(a, b, a + 1);
-            indices.push(b, b + 1, a + 1);
-        }
-    }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position",
-        new THREE.Float32BufferAttribute(positions, 3));
-    geo.setAttribute("color",
-        new THREE.Float32BufferAttribute(colors, 3));
-    geo.setIndex(indices);
-    geo.computeVertexNormals();
-
-    return geo;
+const color=inner.clone().lerp(outer,Math.pow(t,0.8));
+color.multiplyScalar(0.85+0.15*(1-Math.abs(s)));
+colors.push(color.r,color.g,color.b);
+}
 }
 
-const petalMaterial = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    side: THREE.DoubleSide,
-    roughness: 0.48
+for(let i=0;i<segments;i++){
+for(let j=0;j<6;j++){
+const a=i*7+j,b=a+7;
+indices.push(a,b,a+1,b,b+1,a+1);
+}
+}
+
+const geo=new THREE.BufferGeometry();
+geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));
+geo.setIndex(indices);
+geo.computeVertexNormals();
+return geo;
+}
+
+const petalMaterial=new THREE.MeshStandardMaterial({
+vertexColors:true,side:THREE.DoubleSide,roughness:0.48
 });
 
-/* ---------------- FLOWER CENTER ---------------- */
-
-function sphere(parent, position, scale, material) {
-    const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(1, 10, 8),
-        material
-    );
-    mesh.position.copy(position);
-    mesh.scale.set(...scale);
-    parent.add(mesh);
-    return mesh;
+/* FLOWER HELPERS */
+function sphere(parent,position,scale,material){
+const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),material);
+mesh.position.copy(position);
+mesh.scale.set(...scale);
+parent.add(mesh);
+return mesh;
 }
 
-function makeCenter(parent, radius, color = 0xffbd45) {
-    const centerMat = new THREE.MeshStandardMaterial({
-        color, roughness: 0.55
-    });
+function makeCenter(parent,radius,color=0xffbd45){
+const mat=new THREE.MeshStandardMaterial({color,roughness:0.55});
+sphere(parent,new THREE.Vector3(0,0.12,0),
+[radius,radius*0.6,radius],mat);
 
-    sphere(parent, new THREE.Vector3(0, 0.12, 0),
-        [radius, radius * 0.6, radius], centerMat);
-
-    for (let i = 0; i < 7; i++) {
-        const a = i * Math.PI * 2 / 7;
-
-        const dot = sphere(
-            parent,
-            new THREE.Vector3(
-                Math.cos(a) * radius * 0.55,
-                0.17,
-                Math.sin(a) * radius * 0.55
-            ),
-            [0.035, 0.035, 0.035],
-            gold
-        );
-    }
+for(let i=0;i<7;i++){
+const a=i*Math.PI*2/7;
+sphere(parent,new THREE.Vector3(
+Math.cos(a)*radius*0.55,0.17,Math.sin(a)*radius*0.55
+),[0.035,0.035,0.035],gold);
+}
 }
 
-/* ---------------- DAYLILY ---------------- */
+/* DAYLILY */
+function createDaylily(size){
+const flower=new THREE.Group();
 
-function createDaylily(size) {
-    const flower = new THREE.Group();
-
-    for (let i = 0; i < 6; i++) {
-        const angle = i * Math.PI / 3 + 0.15;
-
-        const geo = petalGeometry(
-            size * (0.95 + Math.random() * 0.13),
-            size * 0.36,
-            angle,
-            size * 0.42
-        );
-
-        const petal = new THREE.Mesh(geo, petalMaterial);
-        flower.add(petal);
-    }
-
-    makeCenter(flower, size * 0.13, 0xffc64c);
-
-    // Stamens
-    for (let i = 0; i < 5; i++) {
-        const a = i * Math.PI * 2 / 5;
-        const start = new THREE.Vector3(
-            Math.cos(a) * size * 0.1,
-            size * 0.2,
-            Math.sin(a) * size * 0.1
-        );
-
-        const end = new THREE.Vector3(
-            Math.cos(a) * size * 0.35,
-            size * 0.55,
-            Math.sin(a) * size * 0.35
-        );
-
-        const direction = new THREE.Vector3().subVectors(end, start);
-        const rod = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.012, 0.018, direction.length(), 5),
-            gold
-        );
-
-        rod.position.copy(start).add(end).multiplyScalar(0.5);
-        rod.quaternion.setFromUnitVectors(
-            new THREE.Vector3(0, 1, 0), direction.normalize()
-        );
-        flower.add(rod);
-
-        sphere(flower, end, [0.045, 0.045, 0.045], gold);
-    }
-
-    return flower;
+for(let i=0;i<6;i++){
+const angle=i*Math.PI/3+0.15;
+const geo=petalGeometry(size*(0.95+Math.random()*0.13),
+size*0.36,angle,size*0.42);
+flower.add(new THREE.Mesh(geo,petalMaterial));
 }
 
-/* ---------------- ROSE ---------------- */
+makeCenter(flower,size*0.13,0xffc64c);
 
-function createRose(size) {
-    const rose = new THREE.Group();
+for(let i=0;i<5;i++){
+const a=i*Math.PI*2/5;
+const start=new THREE.Vector3(
+Math.cos(a)*size*0.1,size*0.2,Math.sin(a)*size*0.1
+);
+const end=new THREE.Vector3(
+Math.cos(a)*size*0.35,size*0.55,Math.sin(a)*size*0.35
+);
+const direction=new THREE.Vector3().subVectors(end,start);
 
-    const layers = [
-        { count: 5, length: 0.48, width: 0.34, radius: 0.10 },
-        { count: 7, length: 0.64, width: 0.34, radius: 0.20 },
-        { count: 9, length: 0.75, width: 0.30, radius: 0.30 }
-    ];
-
-    const roseMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        vertexColors: true,
-        side: THREE.DoubleSide,
-        roughness: 0.38
-    });
-
-    layers.forEach((layer, layerIndex) => {
-        for (let i = 0; i < layer.count; i++) {
-            const angle = i * Math.PI * 2 / layer.count +
-                          layerIndex * 0.4;
-
-            const geo = petalGeometry(
-                size * layer.length,
-                size * layer.width,
-                angle,
-                size * (0.55 + layerIndex * 0.12),
-                10
-            );
-
-            const petal = new THREE.Mesh(geo, roseMat);
-            petal.position.y = size * layer.radius;
-            petal.rotation.y = angle * 0.04;
-            petal.scale.setScalar(0.45);
-            petal.userData.targetScale = 1;
-            petal.userData.bloom = true;
-            rose.add(petal);
-        }
-    });
-
-    sphere(rose, new THREE.Vector3(0, size * 0.18, 0),
-        [size * 0.19, size * 0.13, size * 0.19],
-        new THREE.MeshStandardMaterial({ color: 0x76112e }));
-
-    return rose;
+const rod=new THREE.Mesh(
+new THREE.CylinderGeometry(0.012,0.018,direction.length(),5),gold
+);
+rod.position.copy(start).add(end).multiplyScalar(0.5);
+rod.quaternion.setFromUnitVectors(
+new THREE.Vector3(0,1,0),direction.normalize()
+);
+flower.add(rod);
+sphere(flower,end,[0.045,0.045,0.045],gold);
+}
+return flower;
 }
 
-/* ---------------- TULIP ---------------- */
-
-function createTulip(size) {
-    const tulip = new THREE.Group();
-
-    const colors = [0xe94370, 0xff7892, 0xb92e60];
-
-    for (let i = 0; i < 6; i++) {
-        const angle = i * Math.PI / 3;
-
-        const geo = petalGeometry(
-            size * 0.85,
-            size * 0.29,
-            angle,
-            size * 0.9,
-            12
-        );
-
-        const mat = new THREE.MeshStandardMaterial({
-            color: colors[i % colors.length],
-            side: THREE.DoubleSide,
-            roughness: 0.42
-        });
-
-        const petal = new THREE.Mesh(geo, mat);
-        petal.rotation.x = -0.08;
-        tulip.add(petal);
-    }
-
-    makeCenter(tulip, size * 0.1, 0xffd05d);
-    return tulip;
-}
-
-/* ---------------- STEMS AND LEAVES ---------------- */
-
-function cylinderBetween(parent, start, end, radius, material) {
-    const direction = new THREE.Vector3().subVectors(end, start);
-    const mesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(
-            radius * 0.7, radius, direction.length(), 7
-        ),
-        material
-    );
-
-    mesh.position.copy(start).add(end).multiplyScalar(0.5);
-    mesh.quaternion.setFromUnitVectors(
-        new THREE.Vector3(0, 1, 0), direction.clone().normalize()
-    );
-
-    parent.add(mesh);
-    return mesh;
-}
-
-function createLeaf(parent, x, y, z, angle, size) {
-    const geo = new THREE.SphereGeometry(1, 9, 6);
-    const leaf = new THREE.Mesh(geo, green);
-
-    leaf.position.set(x, y, z);
-    leaf.scale.set(size * 0.25, size * 0.9, size * 0.09);
-    leaf.rotation.z = angle;
-    leaf.rotation.x = 0.3;
-
-    parent.add(leaf);
-}
-
-/* ---------------- BOUQUET ARRANGEMENT ---------------- */
-
-const flowerTypes = [
-    "daylily", "daylily", "daylily",
-    "daylily", "daylily", "rose",
-    "rose", "rose", "tulip"
+/* ROSE */
+function createRose(size){
+const rose=new THREE.Group();
+const layers=[
+{count:5,length:0.48,width:0.34,radius:0.10},
+{count:7,length:0.64,width:0.34,radius:0.20},
+{count:9,length:0.75,width:0.30,radius:0.30}
 ];
 
-const flowerPositions = [];
-
-// Center
-flowerPositions.push({ x: 0, z: 0, y: 2.25, size: 0.85 });
-
-// Middle ring
-for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI * 2 / 8;
-    flowerPositions.push({
-        x: Math.cos(a) * 1.25,
-        z: Math.sin(a) * 1.25,
-        y: 1.85,
-        size: 0.8
-    });
+layers.forEach((layer,layerIndex)=>{
+for(let i=0;i<layer.count;i++){
+const angle=i*Math.PI*2/layer.count+layerIndex*0.4;
+const geo=petalGeometry(size*layer.length,size*layer.width,
+angle,size*(0.55+layerIndex*0.12),10);
+const petal=new THREE.Mesh(geo,petalMaterial);
+petal.position.y=size*layer.radius;
+petal.scale.setScalar(0.45);
+petal.userData.targetScale=1;
+rose.add(petal);
 }
-
-// Outer ring
-for (let i = 0; i < 12; i++) {
-    const a = i * Math.PI * 2 / 12 + 0.2;
-    flowerPositions.push({
-        x: Math.cos(a) * 2.25,
-        z: Math.sin(a) * 2.25,
-        y: 1.2,
-        size: 0.72
-    });
-}
-
-flowerPositions.forEach((p, i) => {
-    const stemEnd = new THREE.Vector3(p.x * 0.65, -1.7, p.z * 0.65);
-    const flowerPos = new THREE.Vector3(p.x, p.y, p.z);
-
-    cylinderBetween(
-        bouquet, stemEnd, flowerPos, 0.035, darkGreen
-    );
-
-    createLeaf(
-        bouquet, p.x * 0.75, -0.25 + (i % 3) * 0.2,
-        p.z * 0.75, (i % 2 ? 0.6 : -0.6), 0.55
-    );
-
-    const type = flowerTypes[i % flowerTypes.length];
-
-    let flower;
-
-    if (type === "rose") flower = createRose(p.size);
-    else if (type === "tulip") flower = createTulip(p.size);
-    else flower = createDaylily(p.size);
-
-    flower.position.copy(flowerPos);
-    flower.rotation.y = Math.random() * Math.PI * 2;
-    flower.scale.setScalar(0.01);
-
-    flower.userData.finalScale = 1;
-    flower.userData.delay = i * 0.12;
-
-    flowers.add(flower);
 });
 
-/* ---------------- WRAPPER ---------------- */
+sphere(rose,new THREE.Vector3(0,size*0.18,0),
+[size*0.19,size*0.13,size*0.19],
+new THREE.MeshStandardMaterial({color:0x76112e}));
+return rose;
+}
 
-const wrapperMaterial = new THREE.MeshStandardMaterial({
-    color: 0x54213e,
-    roughness: 0.65,
-    side: THREE.DoubleSide
+/* TULIP */
+function createTulip(size){
+const tulip=new THREE.Group();
+const colors=[0xe94370,0xff7892,0xb92e60];
+
+for(let i=0;i<6;i++){
+const angle=i*Math.PI/3;
+const geo=petalGeometry(size*0.85,size*0.29,angle,size*0.9,12);
+const mat=new THREE.MeshStandardMaterial({
+color:colors[i%colors.length],side:THREE.DoubleSide,roughness:0.42
 });
+tulip.add(new THREE.Mesh(geo,mat));
+}
+makeCenter(tulip,size*0.1,0xffd05d);
+return tulip;
+}
 
-const wrapper = new THREE.Mesh(
-    new THREE.ConeGeometry(2.45, 3.1, 48, 1, true),
-    wrapperMaterial
+/* STEMS AND LEAVES */
+function cylinderBetween(parent,start,end,radius,material){
+const direction=new THREE.Vector3().subVectors(end,start);
+const mesh=new THREE.Mesh(
+new THREE.CylinderGeometry(radius*0.7,radius,direction.length(),7),
+material
+);
+mesh.position.copy(start).add(end).multiplyScalar(0.5);
+mesh.quaternion.setFromUnitVectors(
+new THREE.Vector3(0,1,0),direction.clone().normalize()
+);
+parent.add(mesh);
+return mesh;
+}
+
+function createLeaf(parent,x,y,z,angle,size){
+const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,9,6),green);
+leaf.position.set(x,y,z);
+leaf.scale.set(size*0.25,size*0.9,size*0.09);
+leaf.rotation.z=angle;
+leaf.rotation.x=0.3;
+parent.add(leaf);
+}
+
+/* FLOWER POSITIONS */
+const flowerTypes=[
+"daylily","daylily","daylily","daylily","daylily",
+"rose","rose","rose","tulip"
+];
+
+const flowerPositions=[
+{x:0,z:0,y:2.25,size:0.85}
+];
+
+for(let i=0;i<8;i++){
+const a=i*Math.PI*2/8;
+flowerPositions.push({
+x:Math.cos(a)*1.25,z:Math.sin(a)*1.25,y:1.85,size:0.8
+});
+}
+
+for(let i=0;i<12;i++){
+const a=i*Math.PI*2/12+0.2;
+flowerPositions.push({
+x:Math.cos(a)*2.25,z:Math.sin(a)*2.25,y:1.2,size:0.72
+});
+}
+
+/*
+STEM DESIGN:
+All stems begin inside the wrapping paper.
+Their lower ends converge toward the bouquet handle.
+*/
+
+flowerPositions.forEach((p,i)=>{
+const flowerPos=new THREE.Vector3(p.x,p.y,p.z);
+
+// Stem starts near the flower and ends deep inside wrapper
+const stemEnd=new THREE.Vector3(
+p.x*0.10,-3.15,p.z*0.10
 );
 
-wrapper.position.set(0, -2.5, 0);
-wrapper.rotation.x = Math.PI;
+cylinderBetween(bouquet,stemEnd,flowerPos,0.035,darkGreen);
+
+createLeaf(
+bouquet,
+p.x*0.65,
+-0.15+(i%3)*0.2,
+p.z*0.65,
+i%2?0.6:-0.6,
+0.55
+);
+
+const type=flowerTypes[i%flowerTypes.length];
+let flower;
+
+if(type==="rose")flower=createRose(p.size);
+else if(type==="tulip")flower=createTulip(p.size);
+else flower=createDaylily(p.size);
+
+flower.position.copy(flowerPos);
+flower.rotation.y=Math.random()*Math.PI*2;
+flower.scale.setScalar(0.01);
+flower.userData.delay=i*0.12;
+flowers.add(flower);
+});
+
+/* WRAPPING PAPER */
+const wrapperMaterial=new THREE.MeshStandardMaterial({
+color:0x54213e,roughness:0.65,side:THREE.DoubleSide
+});
+
+const wrapper=new THREE.Mesh(
+new THREE.ConeGeometry(2.45,4.4,48,1,true),
+wrapperMaterial
+);
+wrapper.position.set(0,-1.25,0);
+wrapper.rotation.x=Math.PI;
 bouquet.add(wrapper);
 
-// Wrapper ribbon
-const ribbon = new THREE.Mesh(
-    new THREE.TorusGeometry(1.02, 0.065, 8, 48),
-    new THREE.MeshStandardMaterial({
-        color: 0xe6a0c1, metalness: 0.25, roughness: 0.4
-    })
+// Inner dark paper layer to hide stem ends
+const innerWrapper=new THREE.Mesh(
+new THREE.ConeGeometry(2.37,4.25,48,1,true),
+new THREE.MeshStandardMaterial({
+color:0x241326,roughness:0.9,side:THREE.DoubleSide
+})
 );
-ribbon.position.set(0, -1.15, 0);
+innerWrapper.position.set(0,-1.27,0);
+innerWrapper.rotation.x=Math.PI;
+bouquet.add(innerWrapper);
+
+// Ribbon
+const ribbon=new THREE.Mesh(
+new THREE.TorusGeometry(1.02,0.065,8,48),
+new THREE.MeshStandardMaterial({
+color:0xe6a0c1,metalness:0.25,roughness:0.4
+})
+);
+ribbon.position.set(0,-1.65,0);
 bouquet.add(ribbon);
 
-/* ---------------- BUTTERFLY ---------------- */
+// Handle below the ribbon
+const handle=new THREE.Mesh(
+new THREE.CylinderGeometry(0.22,0.35,1.2,24),
+new THREE.MeshStandardMaterial({color:0x54213e,roughness:0.7})
+);
+handle.position.set(0,-2.7,0);
+bouquet.add(handle);
 
-const butterfly = new THREE.Group();
+/* BUTTERFLY */
+const butterfly=new THREE.Group();
 scene.add(butterfly);
 
-const butterflyBodyMat = new THREE.MeshStandardMaterial({
-    color: 0x101522, metalness: 0.3, roughness: 0.3
+const butterflyBodyMat=new THREE.MeshStandardMaterial({
+color:0x101522,metalness:0.3,roughness:0.3
 });
 
-const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(0.045, 0.35, 4, 8),
-    butterflyBodyMat
+const body=new THREE.Mesh(
+new THREE.CapsuleGeometry(0.045,0.35,4,8),butterflyBodyMat
 );
-body.rotation.x = Math.PI / 2;
+body.rotation.x=Math.PI/2;
 butterfly.add(body);
 
-const wingMaterial = new THREE.MeshStandardMaterial({
-    color: 0x1747b8,
-    emissive: 0x102c8c,
-    emissiveIntensity: 0.5,
-    side: THREE.DoubleSide,
-    metalness: 0.25,
-    roughness: 0.3
+const wingMaterial=new THREE.MeshStandardMaterial({
+color:0x1747b8,emissive:0x102c8c,
+emissiveIntensity:0.5,side:THREE.DoubleSide,
+metalness:0.25,roughness:0.3
 });
 
-const wingTipMaterial = new THREE.MeshStandardMaterial({
-    color: 0x080c19,
-    side: THREE.DoubleSide,
-    roughness: 0.4
+const wingTipMaterial=new THREE.MeshStandardMaterial({
+color:0x080c19,side:THREE.DoubleSide
 });
 
-function makeWing(side, upper) {
-    const shape = new THREE.Shape();
+function makeWing(side,upper){
+const shape=new THREE.Shape();
+const w=upper?0.43:0.32;
+const h=upper?0.58:0.43;
 
-    const w = upper ? 0.43 : 0.32;
-    const h = upper ? 0.58 : 0.43;
+shape.moveTo(0,0);
+shape.bezierCurveTo(side*w*0.4,h*0.9,side*w*1.2,h*1.1,side*w,h*0.35);
+shape.bezierCurveTo(side*w*0.9,-h*0.15,side*w*0.3,-h*0.2,0,0);
 
-    shape.moveTo(0, 0);
-    shape.bezierCurveTo(
-        side * w * 0.4, h * 0.9,
-        side * w * 1.2, h * 1.1,
-        side * w, h * 0.35
-    );
-    shape.bezierCurveTo(
-        side * w * 0.9, -h * 0.15,
-        side * w * 0.3, -h * 0.2,
-        0, 0
-    );
+const wing=new THREE.Mesh(new THREE.ShapeGeometry(shape,12),wingMaterial);
+const pivot=new THREE.Group();
+pivot.add(wing);
+butterfly.add(pivot);
 
-    const geometry = new THREE.ShapeGeometry(shape, 12);
-    const wing = new THREE.Mesh(geometry, wingMaterial);
+const marking=new THREE.Mesh(
+new THREE.CircleGeometry(0.09,10),wingTipMaterial
+);
+marking.position.set(side*w*0.68,h*0.48,0.012);
+wing.add(marking);
 
-    const pivot = new THREE.Group();
-    pivot.add(wing);
-    butterfly.add(pivot);
-
-    // Dark outer markings
-    const marking = new THREE.Mesh(
-        new THREE.CircleGeometry(0.09, 10),
-        wingTipMaterial
-    );
-    marking.position.set(side * w * 0.68, h * 0.48, 0.012);
-    wing.add(marking);
-
-    pivot.userData.side = side;
-    pivot.userData.upper = upper;
-
-    return pivot;
+pivot.userData.side=side;
+pivot.userData.upper=upper;
+return pivot;
 }
 
-const wings = [
-    makeWing(-1, true),
-    makeWing(1, true),
-    makeWing(-1, false),
-    makeWing(1, false)
+const wings=[
+makeWing(-1,true),makeWing(1,true),
+makeWing(-1,false),makeWing(1,false)
 ];
 
-const antennaMaterial = new THREE.MeshStandardMaterial({
-    color: 0x111111
-});
-
-for (let i = 0; i < 2; i++) {
-    const antenna = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.008, 0.012, 0.23, 5),
-        antennaMaterial
-    );
-    antenna.position.set(i ? 0.04 : -0.04, 0.23, 0);
-    antenna.rotation.z = i ? -0.35 : 0.35;
-    butterfly.add(antenna);
+for(let i=0;i<2;i++){
+const antenna=new THREE.Mesh(
+new THREE.CylinderGeometry(0.008,0.012,0.23,5),
+new THREE.MeshStandardMaterial({color:0x111111})
+);
+antenna.position.set(i?0.04:-0.04,0.23,0);
+antenna.rotation.z=i?-0.35:0.35;
+butterfly.add(antenna);
 }
 
-/* ---------------- SPARKLES ---------------- */
+/* SPARKLES */
+const sparkleCount=180;
+const sparklePositions=new Float32Array(sparkleCount*3);
+const sparkleSpeeds=[];
 
-const sparkleCount = 180;
-const sparklePositions = new Float32Array(sparkleCount * 3);
-const sparkleSpeeds = [];
-
-for (let i = 0; i < sparkleCount; i++) {
-    sparklePositions[i * 3] = (Math.random() - 0.5) * 7;
-    sparklePositions[i * 3 + 1] = Math.random() * 6 - 2;
-    sparklePositions[i * 3 + 2] = (Math.random() - 0.5) * 6;
-    sparkleSpeeds.push(0.2 + Math.random() * 0.6);
+for(let i=0;i<sparkleCount;i++){
+sparklePositions[i*3]=(Math.random()-0.5)*7;
+sparklePositions[i*3+1]=Math.random()*6-2;
+sparklePositions[i*3+2]=(Math.random()-0.5)*6;
+sparkleSpeeds.push(0.2+Math.random()*0.6);
 }
 
-const sparkleGeometry = new THREE.BufferGeometry();
+const sparkleGeometry=new THREE.BufferGeometry();
 sparkleGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(sparklePositions, 3)
+"position",new THREE.BufferAttribute(sparklePositions,3)
 );
 
-const sparkleMaterial = new THREE.PointsMaterial({
-    color: 0xffd5ef,
-    size: 0.045,
-    transparent: true,
-    opacity: 0.85,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
+const sparkleMaterial=new THREE.PointsMaterial({
+color:0xffd5ef,size:0.045,transparent:true,
+opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false
 });
 
-const sparkles = new THREE.Points(
-    sparkleGeometry, sparkleMaterial
-);
+const sparkles=new THREE.Points(sparkleGeometry,sparkleMaterial);
 scene.add(sparkles);
 
-/* ---------------- FLOATING CODE ---------------- */
+/* FLOATING PROGRAMMING CODE */
+const codeSprites=[];
 
-const codeSprites = [];
-const codeLines = [
-    "import three",
-    "const love = true;",
-    "render(bouquet);",
-    "while (dreams) bloom();",
-    "function createMagic()",
-    "flower.rotation.y += 0.01;",
-    "butterfly.fly();",
-    "if (heart) create();",
-    "const gift = 'for u';",
-    "await happiness();"
+const codeLines=[
+"const gift = 'For Aya';",
+"import * as THREE from 'three';",
+"function createMagic() {",
+"    return beautifulFlowers;",
+"}",
+"while (love) bloom();",
+"flower.rotation.y += delta;",
+"butterfly.flyAround(bouquet);",
+"const memories = Infinity;",
+"if (heart) createSomethingBeautiful();",
+"render(scene, camera);",
+"await happiness();",
+"// Every flower has a story",
+"// A little gift made with care",
+"let dreams = true;",
+"const beauty = new Flower();",
+"scene.add(bouquet);",
+"function bloom() { return love; }",
+"for (const petal of rose) {",
+"    petal.open();",
+"}",
+"const recipient = 'Aya';"
 ];
 
-function makeTextSprite(text) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 80;
+function makeTextSprite(text,color="#f4a7d3"){
+const canvas=document.createElement("canvas");
+canvas.width=1024;
+canvas.height=100;
+const ctx=canvas.getContext("2d");
 
-    const ctx = canvas.getContext("2d");
-    ctx.font = "24px monospace";
-    ctx.fillStyle = "#f4a7d3";
-    ctx.shadowColor = "#e83eae";
-    ctx.shadowBlur = 15;
-    ctx.fillText(text, 10, 45);
+ctx.font="30px monospace";
+ctx.fillStyle=color;
+ctx.shadowColor=color;
+ctx.shadowBlur=18;
+ctx.fillText(text,15,58);
 
-    const texture = new THREE.CanvasTexture(canvas);
-    const material = new THREE.SpriteMaterial({
-        map: texture,
-        transparent: true,
-        opacity: 0.72,
-        depthWrite: false
-    });
+const texture=new THREE.CanvasTexture(canvas);
+texture.colorSpace=THREE.SRGBColorSpace;
 
-    const sprite = new THREE.Sprite(material);
-    sprite.scale.set(2.3, 0.36, 1);
-
-    return sprite;
-}
-
-codeLines.forEach((line, i) => {
-    const sprite = makeTextSprite(line);
-    sprite.position.set(
-        (Math.random() - 0.5) * 7,
-        -1 + Math.random() * 5,
-        -2 - Math.random() * 2
-    );
-    scene.add(sprite);
-    codeSprites.push(sprite);
+const material=new THREE.SpriteMaterial({
+map:texture,transparent:true,opacity:0.85,depthWrite:false
 });
 
-/* ---------------- BACKGROUND STARS ---------------- */
+const sprite=new THREE.Sprite(material);
+sprite.scale.set(4.1,0.4,1);
+return sprite;
+}
 
-const starGeometry = new THREE.BufferGeometry();
-const starPositions = [];
+codeLines.forEach((line,i)=>{
+const color=i%4===0?"#ffd38c":
+i%4===1?"#a8caff":
+i%4===2?"#f4a7d3":"#d5b5ff";
 
-for (let i = 0; i < 650; i++) {
-    starPositions.push(
-        (Math.random() - 0.5) * 35,
-        (Math.random() - 0.5) * 25,
-        -8 - Math.random() * 15
-    );
+const sprite=makeTextSprite(line,color);
+const angle=i*2.399;
+const radius=3.5+(i%3)*0.65;
+
+sprite.position.set(
+Math.cos(angle)*radius,
+-1.2+(i%8)*0.62,
+Math.sin(angle)*radius
+);
+
+scene.add(sprite);
+codeSprites.push(sprite);
+});
+
+/* BACKGROUND STARS */
+const starGeometry=new THREE.BufferGeometry();
+const starPositions=[];
+
+for(let i=0;i<650;i++){
+starPositions.push(
+(Math.random()-0.5)*35,
+(Math.random()-0.5)*25,
+-8-Math.random()*15
+);
 }
 
 starGeometry.setAttribute(
-    "position",
-    new THREE.Float32BufferAttribute(starPositions, 3)
+"position",new THREE.Float32BufferAttribute(starPositions,3)
 );
 
-const starField = new THREE.Points(
-    starGeometry,
-    new THREE.PointsMaterial({
-        color: 0xc8a4ff,
-        size: 0.025,
-        transparent: true,
-        opacity: 0.8
-    })
+const starField=new THREE.Points(
+starGeometry,
+new THREE.PointsMaterial({
+color:0xc8a4ff,size:0.025,transparent:true,opacity:0.8
+})
 );
 scene.add(starField);
 
-/* ---------------- ANIMATION ---------------- */
+/* ANIMATION */
+const clock=new THREE.Clock();
+let elapsed=0;
 
-const clock = new THREE.Clock();
-let elapsed = 0;
+function animate(){
+requestAnimationFrame(animate);
 
-function animate() {
-    requestAnimationFrame(animate);
+const delta=Math.min(clock.getDelta(),0.04);
+elapsed+=delta;
 
-    const delta = Math.min(clock.getDelta(), 0.04);
-    elapsed += delta;
+// Reveal flowers
+flowers.children.forEach(flower=>{
+const progress=THREE.MathUtils.clamp(
+(elapsed-flower.userData.delay)/2.5,0,1
+);
+const eased=1-Math.pow(1-progress,3);
+flower.scale.setScalar(eased);
+});
 
-    // Smooth bouquet reveal
-    flowers.children.forEach((flower) => {
-        const progress = THREE.MathUtils.clamp(
-            (elapsed - flower.userData.delay) / 2.5, 0, 1
-        );
+// Rotation
+bouquet.rotation.y+=delta*0.18;
+bouquet.position.y=Math.sin(elapsed*0.8)*0.06;
 
-        const eased = 1 - Math.pow(1 - progress, 3);
-        flower.scale.setScalar(eased);
-    });
+// Butterfly orbit and landing
+const landing=THREE.MathUtils.smoothstep(elapsed,15,19);
+const orbitAngle=elapsed*0.85;
+const orbitRadius=THREE.MathUtils.lerp(3.6,0.25,landing);
 
-    // Continuous 360 degree rotation
-    bouquet.rotation.y += delta * 0.18;
-    bouquet.position.y = Math.sin(elapsed * 0.8) * 0.06;
+butterfly.position.set(
+Math.cos(orbitAngle)*orbitRadius,
+THREE.MathUtils.lerp(
+2.3+Math.sin(elapsed*2)*0.35,3.3,landing
+),
+Math.sin(orbitAngle)*orbitRadius
+);
 
-    // Butterfly orbit, then settle above bouquet
-    const landing = THREE.MathUtils.smoothstep(elapsed, 15, 19);
+butterfly.rotation.y=-orbitAngle+Math.PI/2;
+butterfly.rotation.z=Math.sin(elapsed*1.7)*0.12;
 
-    const orbitAngle = elapsed * 0.85;
-    const orbitRadius = THREE.MathUtils.lerp(3.6, 0.25, landing);
+const flap=Math.sin(elapsed*13)*0.85;
+wings.forEach(wing=>{
+const side=wing.userData.side;
+const upper=wing.userData.upper;
+wing.rotation.y=side*(0.15+flap*(upper?0.8:0.65));
+wing.rotation.z=side*(upper?0.12:-0.18);
+});
 
-    butterfly.position.set(
-        Math.cos(orbitAngle) * orbitRadius,
-        THREE.MathUtils.lerp(
-            2.3 + Math.sin(elapsed * 2) * 0.35,
-            3.3,
-            landing
-        ),
-        Math.sin(orbitAngle) * orbitRadius
-    );
+// Code movement and glow
+codeSprites.forEach((sprite,i)=>{
+sprite.position.y+=Math.sin(elapsed*0.8+i)*delta*0.08;
+sprite.material.opacity=0.55+
+(Math.sin(elapsed*1.4+i)+1)*0.2;
+});
 
-    butterfly.rotation.y = -orbitAngle + Math.PI / 2;
-    butterfly.rotation.z = Math.sin(elapsed * 1.7) * 0.12;
+// Sparkles
+const positions=sparkleGeometry.attributes.position.array;
 
-    // Real wing flapping
-    const flap = Math.sin(elapsed * 13) * 0.85;
-
-    wings.forEach((wing) => {
-        const side = wing.userData.side;
-        const upper = wing.userData.upper;
-        wing.rotation.y = side * (0.15 + flap * (upper ? 0.8 : 0.65));
-        wing.rotation.z = side * (upper ? 0.12 : -0.18);
-    });
-
-    // Floating code
-    codeSprites.forEach((sprite, i) => {
-        sprite.position.y += Math.sin(elapsed + i) * delta * 0.08;
-        sprite.material.opacity =
-            0.4 + (Math.sin(elapsed * 1.4 + i) + 1) * 0.2;
-    });
-
-    // Moving sparkles
-    const positions = sparkleGeometry.attributes.position.array;
-
-    for (let i = 0; i < sparkleCount; i++) {
-        positions[i * 3 + 1] += sparkleSpeeds[i] * delta;
-
-        if (positions[i * 3 + 1] > 5) {
-            positions[i * 3 + 1] = -2;
-        }
-    }
-
-    sparkleGeometry.attributes.position.needsUpdate = true;
-    sparkleMaterial.opacity = 0.55 + Math.sin(elapsed * 2) * 0.2;
-
-    starField.rotation.y += delta * 0.008;
-
-    renderer.render(scene, camera);
+for(let i=0;i<sparkleCount;i++){
+positions[i*3+1]+=sparkleSpeeds[i]*delta;
+if(positions[i*3+1]>5)positions[i*3+1]=-2;
 }
 
+sparkleGeometry.attributes.position.needsUpdate=true;
+sparkleMaterial.opacity=0.55+Math.sin(elapsed*2)*0.2;
+
+starField.rotation.y+=delta*0.008;
+
+renderer.render(scene,camera);
+}
 animate();
 
-/* ---------------- RESIZE ---------------- */
-
-window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+/* RESIZE */
+window.addEventListener("resize",()=>{
+camera.aspect=window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
 });
 </script>
 </body>
